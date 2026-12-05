@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080b13">
-  <title>雑貨市｜ストーリー（車椅子）「行きたい場所と行ける場所」</title>
+  <title>雑貨市｜ストーリー（NPO）</title>
   <style>
     :root {
       --text: #fff;
@@ -308,8 +308,7 @@
         transition-duration: .01ms !important;
       }
     }
-  
-    /* 言語切り替え・ふりがなボタン */
+      /* 言語切り替え・ふりがなボタン */
     .controls {
       position: fixed;
       top: max(12px, env(safe-area-inset-top));
@@ -367,7 +366,7 @@
   </div>
 
 
-  <main id="stage" aria-label="多賀城よごとのストーリー。画面をタップすると会話が進みます。">
+  <main id="stage" aria-label="NPOのストーリー。画面をタップすると会話が進みます。">
     <p id="tapGuide">画面をタップで進みます</p>
     <section id="chat" aria-live="polite" aria-relevant="additions" aria-label="会話"></section>
   </main>
@@ -391,88 +390,89 @@
 
     const script = [
       { type: "narration",
-        ja: `ある日、お店に出かけたAさん。Aさんは車いすを利用しています。
-お店に着くと、入口には小さな段差がありました。Aさんは少し困った様子です。`,
-        ruby: `ある<ruby>日<rt>ひ</rt></ruby>、お<ruby>店<rt>みせ</rt></ruby>に<ruby>出<rt>で</rt></ruby>かけたAさん。Aさんは<ruby>車<rt>くるま</rt></ruby>いすを<ruby>利用<rt>りよう</rt></ruby>しています。
-お<ruby>店<rt>みせ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>くと、<ruby>入口<rt>いりぐち</rt></ruby>には<ruby>小<rt>ちい</rt></ruby>さな<ruby>段差<rt>だんさ</rt></ruby>がありました。Aさんは<ruby>少<rt>すこ</rt></ruby>し<ruby>困<rt>こま</rt></ruby>った<ruby>様子<rt>ようす</rt></ruby>です。`,
-        en: `One day, A went out to visit a shop. A uses a wheelchair.
-When A arrived, there was a small step at the entrance, and A looked a little unsure of what to do.` },
+        ja: `Aさん：NPOについてまだよく知らない人　Bさん：NPOの活動について詳しく熱心な人`,
+        ruby: `Aさん：NPOについてまだよく<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>　Bさん：NPOの<ruby>活動<rt>かつどう</rt></ruby>について<ruby>詳<rt>くわ</rt></ruby>しく<ruby>熱心<rt>ねっしん</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>`,
+        en: `A: Someone who doesn't know much about NPOs yet   B: Someone who knows a lot about NPO activities and is passionate about them` },
       { speaker: "A",
-        ja: "「（お店の入口にある数段の階段を見て）けがをして車椅子になってから、こういう段差が大変になったな。このお店、前から来てみたかったんだけど、どこから入ったらいいんだろう。」",
-        ruby: "「（お<ruby>店<rt>みせ</rt></ruby>の<ruby>入口<rt>いりぐち</rt></ruby>にある<ruby>数段<rt>すうだん</rt></ruby>の<ruby>階段<rt>かいだん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て）けがをして<ruby>車椅子<rt>くるまいす</rt></ruby>になってから、こういう<ruby>段差<rt>だんさ</rt></ruby>が<ruby>大変<rt>たいへん</rt></ruby>になったな。このお<ruby>店<rt>みせ</rt></ruby>、<ruby>前<rt>まえ</rt></ruby>から<ruby>来<rt>き</rt></ruby>てみたかったんだけど、どこから<ruby>入<rt>はい</rt></ruby>ったらいいんだろう。」",
-        en: "\"(Looking at the few steps at the shop entrance) Ever since I was injured and started using a wheelchair, steps like these have become a real challenge. I've wanted to visit this shop for a long time — I wonder where I can get in.\"" },
+        ja: "「ねえBさん、最近よく聞く「市民活動」や「NPO」って、ボランティアとは違うの？」",
+        ruby: "「ねえBさん、<ruby>最近<rt>さいきん</rt></ruby>よく<ruby>聞<rt>き</rt></ruby>く「<ruby>市民活動<rt>しみんかつどう</rt></ruby>」や「NPO」って、ボランティアとは<ruby>違<rt>ちが</rt></ruby>うの？」",
+        en: "\"Hey, B — I keep hearing about 'community activities' and 'NPOs' lately. Are they different from volunteering?\"" },
       { speaker: "B",
-        ja: "「いらっしゃいませ！何かお手伝いできることはありますか？」",
-        ruby: "「いらっしゃいませ！<ruby>何<rt>なに</rt></ruby>かお<ruby>手伝<rt>てつだ</rt></ruby>いできることはありますか？」",
-        en: "\"Welcome! Is there anything I can help you with?\"" },
+        ja: `「いい質問だね！
+Aさんは最近、身の回りで「どうにかならないかな」と気になっていることはある？
+」`,
+        ruby: `「いい<ruby>質問<rt>しつもん</rt></ruby>だね！
+Aさんは<ruby>最近<rt>さいきん</rt></ruby>、<ruby>身<rt>み</rt></ruby>の<ruby>回<rt>まわ</rt></ruby>りで「どうにかならないかな」と<ruby>気<rt>き</rt></ruby>になっていることはある？
+」`,
+        en: `"Great question!
+Is there anything around you lately that you've been wishing someone could do something about?
+"` },
       { speaker: "A",
-        ja: "「ありがとうございます。車椅子でも入れる、段差のない別の入口はありますか？」",
-        ruby: "「ありがとうございます。<ruby>車椅子<rt>くるまいす</rt></ruby>でも<ruby>入<rt>はい</rt></ruby>れる、<ruby>段差<rt>だんさ</rt></ruby>のない<ruby>別<rt>べつ</rt></ruby>の<ruby>入口<rt>いりぐち</rt></ruby>はありますか？」",
-        en: "\"Thank you. Is there another entrance without steps that I can use with my wheelchair?\"" },
+        ja: `「うーん、家の近くで見かける野良猫のこととか…かな？
+今は飼えないけど、見かけるたびに元気かなって心配で。
+」`,
+        ruby: `「うーん、<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くで<ruby>見<rt>み</rt></ruby>かける<ruby>野良猫<rt>のらねこ</rt></ruby>のこととか…かな？
+<ruby>今<rt>いま</rt></ruby>は<ruby>飼<rt>か</rt></ruby>えないけど、<ruby>見<rt>み</rt></ruby>かけるたびに<ruby>元気<rt>げんき</rt></ruby>かなって<ruby>心配<rt>しんぱい</rt></ruby>で。
+」`,
+        en: `"Hmm, the stray cats I see near my house, I guess...?
+I can't keep one right now, but every time I see them, I worry and wonder if they're doing okay.
+"` },
       { speaker: "B",
-        ja: "「はい、ございます！すぐにご案内しますね。」",
-        ruby: "「はい、ございます！すぐにご<ruby>案内<rt>あんない</rt></ruby>しますね。」",
-        en: "\"Yes, there is! I'll show you the way right away.\"" },
-      { type: "narration",
-        ja: `-お店に入った後-`,
-        ruby: `-お<ruby>店<rt>みせ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>った<ruby>後<rt>あと</rt></ruby>-`,
-        en: `— After entering the shop —` },
-      { speaker: "B",
-        ja: "「お買い物しづらいところはありませんか？」",
-        ruby: "「お<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>しづらいところはありませんか？」",
-        en: "\"Is there anything that makes it hard for you to shop here?\"" },
+        ja: "「そうなんだね。「市民活動」っていうのは、そんな身の回りや地域の「困りごと」に気づいて、自分から解決のために行動することを言うんだよ。市民活動をする団体が「NPO」！」",
+        ruby: "「そうなんだね。「<ruby>市民活動<rt>しみんかつどう</rt></ruby>」っていうのは、そんな<ruby>身<rt>み</rt></ruby>の<ruby>回<rt>まわ</rt></ruby>りや<ruby>地域<rt>ちいき</rt></ruby>の「<ruby>困<rt>こま</rt></ruby>りごと」に<ruby>気<rt>き</rt></ruby>づいて、<ruby>自分<rt>じぶん</rt></ruby>から<ruby>解決<rt>かいけつ</rt></ruby>のために<ruby>行動<rt>こうどう</rt></ruby>することを<ruby>言<rt>い</rt></ruby>うんだよ。<ruby>市民活動<rt>しみんかつどう</rt></ruby>をする<ruby>団体<rt>だんたい</rt></ruby>が「NPO」！」",
+        en: "\"I see. 'Community activities' is what we call it when people notice those everyday problems around them — the troubles in their neighborhood or community — and take action themselves to solve them. And an organization that does community activities is an 'NPO'!\"" },
       { speaker: "A",
-        ja: "「実は、通路の荷物で少し通りにくかったり、高い場所にある商品に手が届かなかったりして。」",
-        ruby: "「<ruby>実<rt>じつ</rt></ruby>は、<ruby>通路<rt>つうろ</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>で<ruby>少<rt>すこ</rt></ruby>し<ruby>通<rt>とお</rt></ruby>りにくかったり、<ruby>高<rt>たか</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>にある<ruby>商品<rt>しょうひん</rt></ruby>に<ruby>手<rt>て</rt></ruby>が<ruby>届<rt>とど</rt></ruby>かなかったりして。」",
-        en: "\"Actually, things left in the aisle made it a bit hard to get through, and I couldn't reach the products placed up high.\"" },
+        ja: "「じゃあ、野良猫が元気に暮らせるように活動している人もいるの？」",
+        ruby: "「じゃあ、<ruby>野良猫<rt>のらねこ</rt></ruby>が<ruby>元気<rt>げんき</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らせるように<ruby>活動<rt>かつどう</rt></ruby>している<ruby>人<rt>ひと</rt></ruby>もいるの？」",
+        en: "\"So there are people working so that stray cats can live safe and healthy lives?\"" },
       { speaker: "B",
-        ja: "「申し訳ありません！階段や通路、商品の置き方などが、お客さまの行動を制限してしまうことがあるんですね。すぐに片づけます。」",
-        ruby: "「<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ありません！<ruby>階段<rt>かいだん</rt></ruby>や<ruby>通路<rt>つうろ</rt></ruby>、<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>置<rt>お</rt></ruby>き<ruby>方<rt>かた</rt></ruby>などが、お<ruby>客<rt>きゃく</rt></ruby>さまの<ruby>行動<rt>こうどう</rt></ruby>を<ruby>制限<rt>せいげん</rt></ruby>してしまうことがあるんですね。すぐに<ruby>片<rt>かた</rt></ruby>づけます。」",
-        en: "\"I'm so sorry! So things like steps, the aisles, and how products are placed can end up restricting what customers are able to do. I'll clear that away right away.\"" },
+        ja: "「いるよ！NPOや市民活動には、本当に沢山の種類があるんだ。しかも、NPOは企業や行政と違って「課題の解決」を一番に優先するから、少数派の困りごとにも寄り添えるんだよ。」",
+        ruby: "「いるよ！NPOや<ruby>市民活動<rt>しみんかつどう</rt></ruby>には、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>沢山<rt>たくさん</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>があるんだ。しかも、NPOは<ruby>企業<rt>きぎょう</rt></ruby>や<ruby>行政<rt>ぎょうせい</rt></ruby>と<ruby>違<rt>ちが</rt></ruby>って「<ruby>課題<rt>かだい</rt></ruby>の<ruby>解決<rt>かいけつ</rt></ruby>」を<ruby>一番<rt>いちばん</rt></ruby>に<ruby>優先<rt>ゆうせん</rt></ruby>するから、<ruby>少数派<rt>しょうすうは</rt></ruby>の<ruby>困<rt>こま</rt></ruby>りごとにも<ruby>寄<rt>よ</rt></ruby>り<ruby>添<rt>そ</rt></ruby>えるんだよ。」",
+        en: "\"There are! There are truly all kinds of NPOs and community activities. And unlike companies or governments, NPOs put solving the problem first — so they can stand alongside even the small, overlooked troubles that only a few people face.\"" },
       { speaker: "A",
-        ja: "「助かります！私も普段はあまり意識していなかったのですが、車椅子を使って気が付いたことも多くて。」",
-        ruby: "「<ruby>助<rt>たす</rt></ruby>かります！<ruby>私<rt>わたし</rt></ruby>も<ruby>普段<rt>ふだん</rt></ruby>はあまり<ruby>意識<rt>いしき</rt></ruby>していなかったのですが、<ruby>車椅子<rt>くるまいす</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>気<rt>き</rt></ruby>が<ruby>付<rt>つ</rt></ruby>いたことも<ruby>多<rt>おお</rt></ruby>くて。」",
-        en: "\"That would be a great help! I didn't really think about these things before, either, but using a wheelchair has made me notice so much.\"" },
+        ja: "「へえ！それなら新しい問題が生まれたときも、早い段階から気がつくことができそうだね。」",
+        ruby: "「へえ！それなら<ruby>新<rt>あたら</rt></ruby>しい<ruby>問題<rt>もんだい</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれたときも、<ruby>早<rt>はや</rt></ruby>い<ruby>段階<rt>だんかい</rt></ruby>から<ruby>気<rt>き</rt></ruby>がつくことができそうだね。」",
+        en: "\"Wow! Then when a new problem comes up, they'd probably be able to notice it early on, too.\"" },
       { speaker: "B",
-        ja: "「そうなんですね。よかったら、他にも気が付いたことを教えてもらえませんか？」",
-        ruby: "「そうなんですね。よかったら、<ruby>他<rt>ほか</rt></ruby>にも<ruby>気<rt>き</rt></ruby>が<ruby>付<rt>つ</rt></ruby>いたことを<ruby>教<rt>おし</rt></ruby>えてもらえませんか？」",
-        en: "\"I see. If you don't mind, could you tell me about anything else you've noticed?\"" },
+        ja: "「その通り！現場で困っている人の一番近くにいるから、新しい助け方を実験的に作れるのも特徴だね。」",
+        ruby: "「その<ruby>通<rt>とお</rt></ruby>り！<ruby>現場<rt>げんば</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っている<ruby>人<rt>ひと</rt></ruby>の<ruby>一番近<rt>いちばんちか</rt></ruby>くにいるから、<ruby>新<rt>あたら</rt></ruby>しい<ruby>助<rt>たす</rt></ruby>け<ruby>方<rt>かた</rt></ruby>を<ruby>実験的<rt>じっけんてき</rt></ruby>に<ruby>作<rt>つく</rt></ruby>れるのも<ruby>特徴<rt>とくちょう</rt></ruby>だね。」",
+        en: "\"Exactly! Because they're the closest to the people who are actually struggling, they can experiment with new ways of helping — that's another thing that makes them special.\"" },
       { speaker: "A",
-        ja: "「あとは、自分の方に引く扉だと、車いすに当たって開けられないこともあるって最近気がつきました。何も聞かずに急に車椅子を押されたりするのもびっくりしたりします。実は自分で大丈夫なこともあって…。こうして声をかけてもらえるととても助かります！」",
-        ruby: "「あとは、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>く<ruby>扉<rt>とびら</rt></ruby>だと、<ruby>車<rt>くるま</rt></ruby>いすに<ruby>当<rt>あ</rt></ruby>たって<ruby>開<rt>あ</rt></ruby>けられないこともあるって<ruby>最近<rt>さいきん</rt></ruby><ruby>気<rt>き</rt></ruby>がつきました。<ruby>何<rt>なに</rt></ruby>も<ruby>聞<rt>き</rt></ruby>かずに<ruby>急<rt>きゅう</rt></ruby>に<ruby>車椅子<rt>くるまいす</rt></ruby>を<ruby>押<rt>お</rt></ruby>されたりするのもびっくりしたりします。<ruby>実<rt>じつ</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>で<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>なこともあって…。こうして<ruby>声<rt>こえ</rt></ruby>をかけてもらえるととても<ruby>助<rt>たす</rt></ruby>かります！」",
-        en: "\"Also, I recently realized that doors that pull open toward me can be impossible to open, because they bump into my wheelchair. And it can be startling when someone suddenly pushes my wheelchair without asking first. Sometimes I can actually manage fine on my own... So it really helps when people speak to me first, like you did!\"" },
+        ja: "「なるほど〜。でも、自分で活動するのはちょっと難しそうかも。」",
+        ruby: "「なるほど〜。でも、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>活動<rt>かつどう</rt></ruby>するのはちょっと<ruby>難<rt>むずか</rt></ruby>しそうかも。」",
+        en: "\"I see~. But starting something myself sounds a bit difficult.\"" },
       { speaker: "B",
-        ja: "「なるほど。勝手に助けが必要だと決めつけず、まずはご本人に聞くことが大切なんですね。」",
-        ruby: "「なるほど。<ruby>勝手<rt>かって</rt></ruby>に<ruby>助<rt>たす</rt></ruby>けが<ruby>必要<rt>ひつよう</rt></ruby>だと<ruby>決<rt>き</rt></ruby>めつけず、まずはご<ruby>本人<rt>ほんにん</rt></ruby>に<ruby>聞<rt>き</rt></ruby>くことが<ruby>大切<rt>たいせつ</rt></ruby>なんですね。」",
-        en: "\"I see. So instead of assuming that someone needs help, what's important is to ask the person first.\"" },
+        ja: `「ボランティアでお手伝いしたり、商品を買って応援したり、関わり方はたくさんあるよ。
+自分の気になること、自分にあった方法から初めてみるといいかも！「これって誰がやっているの？」って身近な取り組みを調べてみるだけでも面白いよ！」`,
+        ruby: `「ボランティアでお<ruby>手伝<rt>てつだ</rt></ruby>いしたり、<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>応援<rt>おうえん</rt></ruby>したり、<ruby>関<rt>かか</rt></ruby>わり<ruby>方<rt>かた</rt></ruby>はたくさんあるよ。
+<ruby>自分<rt>じぶん</rt></ruby>の<ruby>気<rt>き</rt></ruby>になること、<ruby>自分<rt>じぶん</rt></ruby>にあった<ruby>方法<rt>ほうほう</rt></ruby>から<ruby>初<rt>はじ</rt></ruby>めてみるといいかも！「これって<ruby>誰<rt>だれ</rt></ruby>がやっているの？」って<ruby>身近<rt>みぢか</rt></ruby>な<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みを<ruby>調<rt>しら</rt></ruby>べてみるだけでも<ruby>面白<rt>おもしろ</rt></ruby>いよ！」`,
+        en: `"There are lots of ways to get involved — helping out as a volunteer, or supporting them by buying their products.
+You could start with something you care about, in a way that suits you! Even just looking into the activities going on around you and asking, 'Who's behind this?' can be really interesting!"` },
       { speaker: "A",
-        ja: "「そうですね！みんなもっと出かけやすくなるように、小さな気づきや声かけが増えたらいいなと思います！」",
-        ruby: "「そうですね！みんなもっと<ruby>出<rt>で</rt></ruby>かけやすくなるように、<ruby>小<rt>ちい</rt></ruby>さな<ruby>気<rt>き</rt></ruby>づきや<ruby>声<rt>こえ</rt></ruby>かけが<ruby>増<rt>ふ</rt></ruby>えたらいいなと<ruby>思<rt>おも</rt></ruby>います！」",
-        en: "\"Exactly! I hope these small moments of noticing, and a kind word first, become more and more common — so that everyone can get out and about more easily!\"" }
+        ja: "「そっか。それじゃあ、まずは野良猫に関わる活動から調べてみようかな！」",
+        ruby: "「そっか。それじゃあ、まずは<ruby>野良猫<rt>のらねこ</rt></ruby>に<ruby>関<rt>かか</rt></ruby>わる<ruby>活動<rt>かつどう</rt></ruby>から<ruby>調<rt>しら</rt></ruby>べてみようかな！」",
+        en: "\"Got it. Then first, I'll look into activities related to stray cats!\"" }
     ];
 
     const quizText = {
-      ja: `Q. 車椅子を利用しているAさんが、お店の入口で困っている様子です。
-あなたなら、どのように行動しますか？
+      ja: `この話で紹介された「市民活動」や「NPO」について、最も適切な説明はどれでしょう？
 
-①　困っていると判断して、何も聞かずに車椅子を押してあげる。
-②　自分で解決できるかもしれないので、何もせず見守る。
-③　本人に声を掛け、必要な手助けがあるか確認してから行動する。
-④　車椅子の人は1人で行動するのが難しいので、常に付き添う。`,
-      ruby: `Q. <ruby>車椅子<rt>くるまいす</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>しているAさんが、お<ruby>店<rt>みせ</rt></ruby>の<ruby>入口<rt>いりぐち</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っている<ruby>様子<rt>ようす</rt></ruby>です。
-あなたなら、どのように<ruby>行動<rt>こうどう</rt></ruby>しますか？
+①　国や行政が決めた活動のみを行う団体のこと。
+②　利益を得ることを最大の目的として、商品やサービスを提供する団体のこと。
+③　身近な地域の困りごとに気づき、その解決のために活動する人や団体のこと。
+④　専門的な知識や経験を持つ人だけが参加できるすごい活動のこと。`,
+      ruby: `この<ruby>話<rt>はなし</rt></ruby>で<ruby>紹介<rt>しょうかい</rt></ruby>された「<ruby>市民活動<rt>しみんかつどう</rt></ruby>」や「NPO」について、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>説明<rt>せつめい</rt></ruby>はどれでしょう？
 
-①　<ruby>困<rt>こま</rt></ruby>っていると<ruby>判断<rt>はんだん</rt></ruby>して、<ruby>何<rt>なに</rt></ruby>も<ruby>聞<rt>き</rt></ruby>かずに<ruby>車椅子<rt>くるまいす</rt></ruby>を<ruby>押<rt>お</rt></ruby>してあげる。
-②　<ruby>自分<rt>じぶん</rt></ruby>で<ruby>解決<rt>かいけつ</rt></ruby>できるかもしれないので、<ruby>何<rt>なに</rt></ruby>もせず<ruby>見守<rt>みまも</rt></ruby>る。
-③　<ruby>本人<rt>ほんにん</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>を<ruby>掛<rt>か</rt></ruby>け、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>手助<rt>てだす</rt></ruby>けがあるか<ruby>確認<rt>かくにん</rt></ruby>してから<ruby>行動<rt>こうどう</rt></ruby>する。
-④　<ruby>車椅子<rt>くるまいす</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は1<ruby>人<rt>り</rt></ruby>で<ruby>行動<rt>こうどう</rt></ruby>するのが<ruby>難<rt>むずか</rt></ruby>しいので、<ruby>常<rt>つね</rt></ruby>に<ruby>付<rt>つ</rt></ruby>き<ruby>添<rt>そ</rt></ruby>う。`,
-      en: `Q. A, who uses a wheelchair, looks like they are having trouble at the entrance of a shop.
-What would you do?
+①　<ruby>国<rt>くに</rt></ruby>や<ruby>行政<rt>ぎょうせい</rt></ruby>が<ruby>決<rt>き</rt></ruby>めた<ruby>活動<rt>かつどう</rt></ruby>のみを<ruby>行<rt>おこな</rt></ruby>う<ruby>団体<rt>だんたい</rt></ruby>のこと。
+②　<ruby>利益<rt>りえき</rt></ruby>を<ruby>得<rt>え</rt></ruby>ることを<ruby>最大<rt>さいだい</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>として、<ruby>商品<rt>しょうひん</rt></ruby>やサービスを<ruby>提供<rt>ていきょう</rt></ruby>する<ruby>団体<rt>だんたい</rt></ruby>のこと。
+③　<ruby>身近<rt>みぢか</rt></ruby>な<ruby>地域<rt>ちいき</rt></ruby>の<ruby>困<rt>こま</rt></ruby>りごとに<ruby>気<rt>き</rt></ruby>づき、その<ruby>解決<rt>かいけつ</rt></ruby>のために<ruby>活動<rt>かつどう</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>や<ruby>団体<rt>だんたい</rt></ruby>のこと。
+④　<ruby>専門的<rt>せんもんてき</rt></ruby>な<ruby>知識<rt>ちしき</rt></ruby>や<ruby>経験<rt>けいけん</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>人<rt>ひと</rt></ruby>だけが<ruby>参加<rt>さんか</rt></ruby>できるすごい<ruby>活動<rt>かつどう</rt></ruby>のこと。`,
+      en: `Which of the following is the most accurate description of the "community activities" and "NPOs" introduced in this story?
 
-1. Decide that they are in trouble and push the wheelchair without asking anything.
-2. Do nothing and watch over them, since they might be able to manage on their own.
-3. Speak to the person first, check whether they need any help, and then act.
-4. Always stay by their side, because people who use wheelchairs find it difficult to go out on their own.`
+1. Organizations that only carry out activities decided by the national or local government.
+2. Organizations whose main purpose is to make a profit by providing goods and services.
+3. People and organizations that notice problems in their local community and take action to solve them.
+4. Impressive activities that only people with specialized knowledge and experience can take part in.`
     };
 
     const chat = document.getElementById("chat");
@@ -641,7 +641,6 @@ What would you do?
         showNext();
       }
     });
-
   </script>
 </body>
 </html>
